@@ -77,7 +77,7 @@ class TestNightlyDeepseekV3Performance(unittest.TestCase):
                     "--tp",
                     "8",
                     "--mem-fraction-static",
-                    "0.85",
+                    "0.72",
                     "--model-loader-extra-config",
                     '{"enable_multithread_load": true}',
                 ],
@@ -97,7 +97,7 @@ class TestNightlyDeepseekV3Performance(unittest.TestCase):
                     "--speculative-num-draft-tokens",
                     "4",
                     "--mem-fraction-static",
-                    "0.7",
+                    "0.59",
                     "--model-loader-extra-config",
                     '{"enable_multithread_load": true}',
                 ],
@@ -109,7 +109,7 @@ class TestNightlyDeepseekV3Performance(unittest.TestCase):
         # Set the report header for this test
         cls.runner.full_report = f"## {cls.__name__}\n"
 
-    def test_bench_one_batch(self):
+    def test_server_batch(self):
         """Run benchmark across all configured variants."""
         failed_variants = []
 
